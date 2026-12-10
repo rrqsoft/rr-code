@@ -143,6 +143,16 @@ const FIXUPS = [
   ],
   ["packages/shared/src/hostRequest.test.ts", "CYPP-M4EE", "SHTD-6PAP"],
   [
+    "apps/web/src/components/sidebar/SidebarChrome.tsx",
+    '        {/* oxlint-disable-next-line rrw/no-untranslated-copy -- product wordmark */}\n        {"Code"}\n',
+    "",
+  ],
+  [
+    "apps/web/src/components/ui/standalone-page.tsx",
+    '          {/* oxlint-disable-next-line rrw/no-untranslated-copy -- product wordmark */}\n          <span className="text-lg font-medium tracking-tight">Code</span>\n',
+    "",
+  ],
+  [
     "apps/web/src/components/settings/LabsSettingsPanel.tsx",
     "Turning it off stops every guest link.",
     "Turning it off stops all guest links.",
@@ -164,10 +174,15 @@ const FIXUPS = [
   ],
 ];
 
+const WORDMARK_PATH = /M33\.4509 93V47\.56H15\.5309V37H64\.3309[^"']*/g;
+const WORDMARK_GLYPH =
+  "M15.53 37H39.53V47H25.53V93.96H15.53ZM45.53 37H69.53V47H55.53V93.96H45.53ZM75.53 37H83.53V83.96H88.73V37H96.73V83.96H101.92V37H109.92V93.96H75.53Z";
+
 const applyFixups = () => {
   for (const [file, from, to] of FIXUPS) {
     const text = NodeFS.readFileSync(file, "utf8");
-    if (text.includes(to)) continue;
+    if (to !== "" && text.includes(to)) continue;
+    if (to === "" && !text.includes(from)) continue;
     if (!text.includes(from)) throw new Error(`Fixup no longer applies: ${file}`);
     NodeFS.writeFileSync(file, text.replace(from, to));
   }
@@ -203,7 +218,10 @@ if (isMain) {
     if (buffer.subarray(0, 8000).includes(0)) continue;
     const text = buffer.toString("utf8");
     if (Buffer.byteLength(text, "utf8") !== buffer.length) continue;
-    const next = rebrand(text, record, !TEST_FILE.test(file));
+    const next = rebrand(text, record, !TEST_FILE.test(file)).replace(
+      WORDMARK_PATH,
+      WORDMARK_GLYPH,
+    );
     if (next !== text) {
       changedFiles += 1;
       if (!dryRun) NodeFS.writeFileSync(file, next);
