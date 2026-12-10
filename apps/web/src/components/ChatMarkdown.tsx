@@ -1,9 +1,9 @@
 import { m } from "../i18n/messages";
-import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
+import { thrownErrorMessage } from "@rrwtools/client-runtime/errors";
 import { msg, T, useGT, useMessages } from "gt-react";
-import { resolvePathLinkTarget } from "@t3tools/shared/fileLinks";
+import { resolvePathLinkTarget } from "@rrwtools/shared/fileLinks";
 import { clientHostEnvironmentAtom } from "../state/clientHostEnvironment";
-import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@t3tools/shared/fileLinks";
+import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@rrwtools/shared/fileLinks";
 import {
   isMarkdownFileLinkLabel,
   isWindowsDrivePathHref,
@@ -13,22 +13,22 @@ import {
   extractMarkdownLinkHrefs,
   inlineCodeFilePathCandidate,
   parseMarkdownSandboxFileLink,
-} from "@t3tools/shared/markdownLinks";
-import { maskMarkdownFrontmatter } from "@t3tools/shared/markdownFrontmatter";
-import { taskListMarkerOffset } from "@t3tools/shared/markdownTaskEdits";
-import { isHostPath, resolveWorkspaceFilePath } from "@t3tools/shared/path";
+} from "@rrwtools/shared/markdownLinks";
+import { maskMarkdownFrontmatter } from "@rrwtools/shared/markdownFrontmatter";
+import { taskListMarkerOffset } from "@rrwtools/shared/markdownTaskEdits";
+import { isHostPath, resolveWorkspaceFilePath } from "@rrwtools/shared/path";
 import { usePullRequestLinking } from "~/hooks/usePullRequestLinking";
 import {
   AuthFilesystemReadScope,
   AuthOrchestrationOperateScope,
   SOURCE_CONTROL_MEDIA_ASSET,
-} from "@t3tools/contracts";
-import { chatMarkdownImageSource } from "@t3tools/shared/markdownHast";
+} from "@rrwtools/contracts";
+import { chatMarkdownImageSource } from "@rrwtools/shared/markdownHast";
 import { useAtomValue } from "@effect/atom-react";
 import {
   COMPOSER_CONTEXT_CLIPBOARD_MIME,
   encodeComposerContextClipboardHtml,
-} from "@t3tools/shared/composerContextClipboard";
+} from "@rrwtools/shared/composerContextClipboard";
 import {
   Code2Icon,
   EyeIcon,
@@ -56,23 +56,23 @@ import {
   type ScopedThreadRef,
   type ServerProviderSkill,
   type ThreadPullRequestKey,
-} from "@t3tools/contracts";
+} from "@rrwtools/contracts";
 import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
-} from "@t3tools/client-runtime/state/runtime";
-import { scopedThreadKey } from "@t3tools/client-runtime/environment";
+} from "@rrwtools/client-runtime/state/runtime";
+import { scopedThreadKey } from "@rrwtools/client-runtime/environment";
 import type {
   CodexArtifactTemplate,
   CodexArtifactTemplateKind,
-} from "@t3tools/shared/codexArtifactTemplates";
-import { codexArtifactTemplatePresentationLabel } from "@t3tools/shared/codexArtifactTemplatesCopy";
+} from "@rrwtools/shared/codexArtifactTemplates";
+import { codexArtifactTemplatePresentationLabel } from "@rrwtools/shared/codexArtifactTemplatesCopy";
 import {
   classifyMarkdownImageSource,
   markdownImageSourceFragment,
-} from "@t3tools/client-runtime/markdown-images";
-import { mediaUrlReference } from "@t3tools/client-runtime/media-reference";
-import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@t3tools/shared/mediaPreview";
+} from "@rrwtools/client-runtime/markdown-images";
+import { mediaUrlReference } from "@rrwtools/client-runtime/media-reference";
+import { mediaKindFromPath, mediaMimeTypeFromExtension } from "@rrwtools/shared/mediaPreview";
 import { InlineAudioPreview } from "./files/InlineAudioPreview";
 import { HostImageUrlContext } from "./chat/hostImageUrl";
 import * as Cause from "effect/Cause";
@@ -91,12 +91,12 @@ import React, {
   useState,
   type ReactNode,
 } from "react";
-import { parseAssistantCitationHref } from "@t3tools/shared/assistantCitations";
-import { parseComposerContextHref } from "@t3tools/shared/composerContextReferences";
-import { parseThreadLinkHref } from "@t3tools/shared/threadLinks";
+import { parseAssistantCitationHref } from "@rrwtools/shared/assistantCitations";
+import { parseComposerContextHref } from "@rrwtools/shared/composerContextReferences";
+import { parseThreadLinkHref } from "@rrwtools/shared/threadLinks";
 import { AssistantCitationEmbed } from "./chat/AssistantCitationChip";
 import { MarkdownThreadLink } from "./chat/MarkdownThreadLink";
-import { artifactTemplateFromHastProperties } from "@t3tools/shared/codexArtifactTemplates";
+import { artifactTemplateFromHastProperties } from "@rrwtools/shared/codexArtifactTemplates";
 import {
   decodeMarkdownLinkEscapes,
   renderCodexInlineDirectivesAsMarkdown,
@@ -183,13 +183,13 @@ import {
   pickWorkspaceLinkMatch,
   WORKSPACE_BASENAME_LOOKUP_LIMIT,
   workspaceLinkLookupQuery,
-} from "@t3tools/client-runtime/workspace-basename-lookup";
-import { resolvePullRequestPreviewTarget } from "@t3tools/client-runtime/change-request-links";
+} from "@rrwtools/client-runtime/workspace-basename-lookup";
+import { resolvePullRequestPreviewTarget } from "@rrwtools/client-runtime/change-request-links";
 import {
   mayContainStandaloneIssueLink,
   resolveIssueLinkTarget,
-} from "@t3tools/client-runtime/issue-links";
-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+} from "@rrwtools/client-runtime/issue-links";
+import { sourceControlClients } from "@rrwtools/client-runtime/source-control-clients";
 import {
   pullRequestLinkPanelTarget,
   startDeferredChangeRequestLinkOpen,
@@ -220,8 +220,8 @@ import {
   withProperties,
 } from "./chat/markdownIslands";
 import type { Element as HastElement } from "hast";
-import { matchInlineSkills } from "@t3tools/shared/inlineSkills";
-import { collectComposerModelMentions } from "@t3tools/client-runtime/composer-model-mentions";
+import { matchInlineSkills } from "@rrwtools/shared/inlineSkills";
+import { collectComposerModelMentions } from "@rrwtools/client-runtime/composer-model-mentions";
 import { splitMarkdownBlocks } from "./chat/markdownStreamBlocks";
 import { MarkdownMermaidCodeBlock } from "./chat/MarkdownMermaidCodeBlock";
 import { MarkdownTable } from "./chat/MarkdownTable";
@@ -642,7 +642,7 @@ function useChatMarkdownState(
     setLocalMedia(null);
   }
   // Layout cleanup blocks stale requests from reaching onImageExpand before paint.
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- layout cleanup invalidates media requests still loading for the old scope before paint
+  // oxlint-disable-next-line rrw/no-unreasoned-state-sync -- layout cleanup invalidates media requests still loading for the old scope before paint
   useLayoutEffect(
     () => () => {
       mediaRequestId.current += 1;
@@ -2256,7 +2256,7 @@ const MarkdownSource = memo(function MarkdownSource({
 }) {
   const render = markdownRenderer(markdown);
   const entry = render.parse(text);
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Caching during render would make React Compiler rebuild the element when `cache` flips.
+  // oxlint-disable-next-line rrw/no-unreasoned-state-sync -- Caching during render would make React Compiler rebuild the element when `cache` flips.
   useEffect(() => {
     if (cache) render.remember(text, entry);
   }, [render, text, entry, cache]);
@@ -2285,7 +2285,7 @@ function ChatMarkdown({
   const [remounted] = useState(
     () => streamingId !== undefined && shownStreamingIds.has(streamingId),
   );
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- Records the reply outside React so the next mount after a thread switch or virtualized scroll knows it was shown.
+  // oxlint-disable-next-line rrw/no-unreasoned-state-sync -- Records the reply outside React so the next mount after a thread switch or virtualized scroll knows it was shown.
   useEffect(() => {
     if (isStreaming && streamingId !== undefined) shownStreamingIds.add(streamingId);
   }, [isStreaming, streamingId]);

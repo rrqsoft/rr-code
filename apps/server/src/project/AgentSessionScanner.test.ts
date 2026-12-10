@@ -15,8 +15,8 @@ import {
   ProviderInstanceId,
   type ServerSettings as ContractServerSettings,
   ThreadId,
-} from "@t3tools/contracts";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+} from "@rrwtools/contracts";
+import * as HostProcess from "@rrwtools/shared/HostProcess";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
@@ -125,7 +125,7 @@ const layerScannerTest = (input: ScannerTestInput) =>
         }),
         ServerConfig.layerTest(
           input.claudeHomePath,
-          input.configBaseDir ?? { prefix: "t3code-scanner-config-" },
+          input.configBaseDir ?? { prefix: "rrw-scanner-config-" },
         ),
         layerProjectStore(input.importedWorkspaceRoots ?? []),
         layerRuntimeRepository(input.importedTranscripts),
@@ -204,9 +204,9 @@ const makeFileIdentityFixture = Effect.fn("AgentSessionScanner.test.makeFileIden
     const fileSystem = yield* FileSystem.FileSystem;
     const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
     yield* TestClock.setTime(nowMs);
-    const claudeHomePath = yield* makeTempDir("t3code-large-id-claude-");
-    const codexHomePath = yield* makeTempDir("t3code-large-id-codex-");
-    const workspace = yield* makeTempDir("t3code-large-id-workspace-");
+    const claudeHomePath = yield* makeTempDir("rrw-large-id-claude-");
+    const codexHomePath = yield* makeTempDir("rrw-large-id-codex-");
+    const workspace = yield* makeTempDir("rrw-large-id-workspace-");
     const filePath = path.join(
       codexHomePath,
       "sessions",
@@ -320,10 +320,10 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
     it.effect("reads Claude project cwds from transcripts, newest first", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const olderWorkspace = yield* makeTempDir("t3code-workspace-older-");
-        const newerWorkspace = yield* makeTempDir("t3code-workspace-newer-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const olderWorkspace = yield* makeTempDir("rrw-workspace-older-");
+        const newerWorkspace = yield* makeTempDir("rrw-workspace-newer-");
 
         yield* writeTranscript({
           filePath: path.join(claudeHomePath, "projects", "-slug-older", "a.jsonl"),
@@ -369,9 +369,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
     it.effect("merges the same cwd seen by both agents and flags imported projects", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const workspace = yield* makeTempDir("t3code-workspace-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const workspace = yield* makeTempDir("rrw-workspace-");
 
         yield* writeTranscript({
           filePath: path.join(claudeHomePath, "projects", "-slug", "a.jsonl"),
@@ -415,11 +415,11 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
     it.effect("scans each distinct home across multiple instances once", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const otherCodexHome = yield* makeTempDir("t3code-codex-other-");
-        const workspace = yield* makeTempDir("t3code-workspace-");
-        const otherWorkspace = yield* makeTempDir("t3code-workspace-other-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const otherCodexHome = yield* makeTempDir("rrw-codex-other-");
+        const workspace = yield* makeTempDir("rrw-workspace-");
+        const otherWorkspace = yield* makeTempDir("rrw-workspace-other-");
 
         for (const [home, cwd] of [
           [codexHomePath, workspace],
@@ -458,18 +458,18 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
     it.effect("honors provider instance home directory environment variables", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const claudeHomePath = yield* makeTempDir("t3code-claude-legacy-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-legacy-");
-        const claudeEnvironmentHome = yield* makeTempDir("t3code-claude-env-");
-        const codexEnvironmentHome = yield* makeTempDir("t3code-codex-env-");
-        const piAgentDir = yield* makeTempDir("t3code-pi-agent-");
-        const piSessionDir = yield* makeTempDir("t3code-pi-sessions-");
-        const claudeWorkspace = yield* makeTempDir("t3code-workspace-claude-");
-        const codexWorkspace = yield* makeTempDir("t3code-workspace-codex-");
-        const piWorkspace = yield* makeTempDir("t3code-workspace-pi-");
-        const piFlatWorkspace = yield* makeTempDir("t3code-workspace-pi-flat-");
-        const piInstanceHome = yield* makeTempDir("t3code-pi-instance-home-");
-        const piHomeWorkspace = yield* makeTempDir("t3code-workspace-pi-home-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-legacy-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-legacy-");
+        const claudeEnvironmentHome = yield* makeTempDir("rrw-claude-env-");
+        const codexEnvironmentHome = yield* makeTempDir("rrw-codex-env-");
+        const piAgentDir = yield* makeTempDir("rrw-pi-agent-");
+        const piSessionDir = yield* makeTempDir("rrw-pi-sessions-");
+        const claudeWorkspace = yield* makeTempDir("rrw-workspace-claude-");
+        const codexWorkspace = yield* makeTempDir("rrw-workspace-codex-");
+        const piWorkspace = yield* makeTempDir("rrw-workspace-pi-");
+        const piFlatWorkspace = yield* makeTempDir("rrw-workspace-pi-flat-");
+        const piInstanceHome = yield* makeTempDir("rrw-pi-instance-home-");
+        const piHomeWorkspace = yield* makeTempDir("rrw-workspace-pi-home-");
 
         // Pi nests sessions per cwd by default and keeps a custom session directory flat.
         for (const [filePath, cwd, mtime] of [
@@ -573,8 +573,8 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
     it.effect("drops candidates whose directory no longer exists", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
 
         yield* writeTranscript({
           filePath: path.join(claudeHomePath, "projects", "-slug", "a.jsonl"),
@@ -588,13 +588,13 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
       }),
     );
 
-    it.effect("excludes the home directory, temporary root, and T3 data directory", () =>
+    it.effect("excludes the home directory, temporary root, and rrw data directory", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const configBaseDir = yield* makeTempDir("t3code-scanner-base-");
-        const workspace = yield* makeTempDir("t3code-workspace-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const configBaseDir = yield* makeTempDir("rrw-scanner-base-");
+        const workspace = yield* makeTempDir("rrw-workspace-");
 
         for (const [index, cwd] of [
           NodeOS.homedir(),
@@ -615,14 +615,14 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
       }),
     );
 
-    it.effect("excludes T3-managed worktree sandboxes", () =>
+    it.effect("excludes rrw-managed worktree sandboxes", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
         const fileSystem = yield* FileSystem.FileSystem;
 
-        const worktreeCwd = path.join(claudeHomePath, ".t3", "worktrees", "t3code", "wt-1");
+        const worktreeCwd = path.join(claudeHomePath, ".rrw", "worktrees", "rrw", "wt-1");
         yield* fileSystem.makeDirectory(worktreeCwd, { recursive: true });
         yield* writeTranscript({
           filePath: path.join(claudeHomePath, "projects", "-slug", "a.jsonl"),
@@ -640,18 +640,18 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
       Effect.gen(function* () {
         const path = yield* Path.Path;
         const fileSystem = yield* FileSystem.FileSystem;
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const repo = yield* makeTempDir("t3code-workspace-repo-");
-        const worktree = yield* makeTempDir("t3code-workspace-worktree-");
-        const plain = yield* makeTempDir("t3code-workspace-plain-");
-        const noRemote = yield* makeTempDir("t3code-workspace-noremote-");
-        const submodule = yield* makeTempDir("t3code-workspace-submodule-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const repo = yield* makeTempDir("rrw-workspace-repo-");
+        const worktree = yield* makeTempDir("rrw-workspace-worktree-");
+        const plain = yield* makeTempDir("rrw-workspace-plain-");
+        const noRemote = yield* makeTempDir("rrw-workspace-noremote-");
+        const submodule = yield* makeTempDir("rrw-workspace-submodule-");
 
         yield* fileSystem.makeDirectory(path.join(repo, ".git"));
         yield* fileSystem.writeFileString(
           path.join(repo, ".git", "config"),
-          '[core]\n\tbare = false\n[remote "origin"]\n\turl = git@github.com:pingdotgg/t3code.git\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n',
+          '[core]\n\tbare = false\n[remote "origin"]\n\turl = git@github.com:pingdotgg/rrw.git\n\tfetch = +refs/heads/*:refs/remotes/origin/*\n',
         );
         const worktreeGitDir = path.join(repo, ".git", "worktrees", "wt");
         yield* fileSystem.makeDirectory(worktreeGitDir, { recursive: true });
@@ -673,8 +673,8 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
           `gitdir: ${submoduleGitDir}\n`,
         );
         // A repository whose sessions all ran in a linked worktree is still offered.
-        const worktreeOnly = yield* makeTempDir("t3code-workspace-worktree-only-");
-        const worktreeOnlyCheckout = yield* makeTempDir("t3code-workspace-worktree-only-wt-");
+        const worktreeOnly = yield* makeTempDir("rrw-workspace-worktree-only-");
+        const worktreeOnlyCheckout = yield* makeTempDir("rrw-workspace-worktree-only-wt-");
         const worktreeOnlyGitDir = path.join(worktreeOnly, ".git", "worktrees", "wt");
         yield* fileSystem.makeDirectory(worktreeOnlyGitDir, { recursive: true });
         yield* fileSystem.writeFileString(
@@ -688,12 +688,10 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         );
 
         // Not offered: the config is unreadable, so the repository could be bare; and
-        // the main checkout is reached through a symlink into T3's own state.
-        const configBaseDir = yield* fileSystem.realPath(
-          yield* makeTempDir("t3code-scanner-base-"),
-        );
-        const links = yield* makeTempDir("t3code-workspace-links-");
-        const unknown = yield* makeTempDir("t3code-workspace-unknown-");
+        // the main checkout is reached through a symlink into rrw's own state.
+        const configBaseDir = yield* fileSystem.realPath(yield* makeTempDir("rrw-scanner-base-"));
+        const links = yield* makeTempDir("rrw-workspace-links-");
+        const unknown = yield* makeTempDir("rrw-workspace-unknown-");
         yield* fileSystem.makeDirectory(path.join(configBaseDir, "state-repo"));
         yield* fileSystem.symlink(path.join(configBaseDir, "state-repo"), path.join(links, "repo"));
         const hiddenCheckouts: Array<string> = [];
@@ -707,7 +705,7 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
             yield* fileSystem.writeFileString(path.join(main, ".git", "config"), config);
           }
           yield* fileSystem.writeFileString(path.join(gitDir, "commondir"), "../..\n");
-          const checkout = yield* makeTempDir("t3code-workspace-hidden-wt-");
+          const checkout = yield* makeTempDir("rrw-workspace-hidden-wt-");
           yield* fileSystem.writeFileString(path.join(checkout, ".git"), `gitdir: ${gitDir}\n`);
           hiddenCheckouts.push(checkout);
         }
@@ -755,7 +753,7 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
           { path: plain, git: null, threadCount: 1 },
           {
             path: repo,
-            git: { remoteKey: "github.com/pingdotgg/t3code", repository: "pingdotgg/t3code" },
+            git: { remoteKey: "github.com/pingdotgg/rrw", repository: "pingdotgg/rrw" },
             threadCount: 2,
           },
         ]);
@@ -767,9 +765,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const path = yield* Path.Path;
         const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
         yield* TestClock.setTime(nowMs);
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const repo = yield* makeTempDir("t3code-workspace-repo-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const repo = yield* makeTempDir("rrw-workspace-repo-");
         const branch = "feat\u00a0";
         const worktree = path.join(repo, ".claude", "worktrees", "feature\u2028tools");
         yield* Effect.sync(() => {
@@ -833,9 +831,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
     it.effect("finds the cwd on a later line when the first records carry none", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const workspace = yield* makeTempDir("t3code-workspace-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const workspace = yield* makeTempDir("rrw-workspace-");
 
         const contents = `{"type":"file-history-snapshot","messageId":"m1"}\n{"type":"queue-operation","operation":"enqueue"}\n${claudeSessionLine(workspace)}`;
         yield* writeTranscript({
@@ -853,9 +851,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
     it.effect("skips malformed transcripts without failing the scan", () =>
       Effect.gen(function* () {
         const path = yield* Path.Path;
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const workspace = yield* makeTempDir("t3code-workspace-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const workspace = yield* makeTempDir("rrw-workspace-");
 
         yield* writeTranscript({
           filePath: path.join(claudeHomePath, "projects", "-broken", "a.jsonl"),
@@ -893,9 +891,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
       Effect.gen(function* () {
         const fileSystem = yield* FileSystem.FileSystem;
         const path = yield* Path.Path;
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const workspace = yield* makeTempDir("t3code-workspace-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const workspace = yield* makeTempDir("rrw-workspace-");
         yield* writeTranscript({
           filePath: path.join(
             codexHomePath,
@@ -928,9 +926,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const path = yield* Path.Path;
         const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
         yield* TestClock.setTime(nowMs);
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const workspace = yield* makeTempDir("t3code-workspace-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const workspace = yield* makeTempDir("rrw-workspace-");
         yield* writeCompressedTranscript({
           filePath: path.join(
             codexHomePath,
@@ -988,11 +986,11 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const path = yield* Path.Path;
         const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
         yield* TestClock.setTime(nowMs);
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const piAgentDir = yield* makeTempDir("t3code-pi-agent-");
-        const workspace = yield* makeTempDir("t3code-workspace-");
-        const otherWorkspace = yield* makeTempDir("t3code-workspace-other-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const piAgentDir = yield* makeTempDir("rrw-pi-agent-");
+        const workspace = yield* makeTempDir("rrw-workspace-");
+        const otherWorkspace = yield* makeTempDir("rrw-workspace-other-");
 
         const claudeTranscript = (cwd: string, sessionId: string) =>
           `${JSON.stringify({
@@ -1152,10 +1150,10 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const path = yield* Path.Path;
         const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
         yield* TestClock.setTime(nowMs);
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const customHome = yield* makeTempDir("t3code-codex-custom-");
-        const workspace = yield* makeTempDir("t3code-workspace-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const customHome = yield* makeTempDir("rrw-codex-custom-");
+        const workspace = yield* makeTempDir("rrw-workspace-");
 
         yield* writeTranscript({
           filePath: path.join(customHome, "sessions", "2026", "08", "24", "rollout-custom.jsonl"),
@@ -1194,9 +1192,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const path = yield* Path.Path;
         const nowMs = Date.parse("2026-11-08T12:00:00.000Z");
         yield* TestClock.setTime(nowMs);
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const homeDir = yield* makeTempDir("t3code-home-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const homeDir = yield* makeTempDir("rrw-home-");
         const projectDir = path.join(homeDir, "code", "my-project");
         const scratchDir = path.join(homeDir, "Documents", "Codex", "2026-11-08", "new-chat");
         const otherDir = path.join(homeDir, "code", "other-project");
@@ -1327,9 +1325,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const path = yield* Path.Path;
         const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
         yield* TestClock.setTime(nowMs);
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const workspace = yield* makeTempDir("t3code-workspace-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const workspace = yield* makeTempDir("rrw-workspace-");
         const threadId = "019a0000-0000-7000-8000-000000000001";
         const rolloutId = "019a0000-0000-7000-8000-000000000002";
         const prompt = (message: string) =>
@@ -1406,9 +1404,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const path = yield* Path.Path;
         const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
         yield* TestClock.setTime(nowMs);
-        const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-        const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-        const workspace = yield* makeTempDir("t3code-workspace-");
+        const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+        const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+        const workspace = yield* makeTempDir("rrw-workspace-");
         const subagentSources = [
           { subagent: { thread_spawn: { parent_thread_id: "session-100", depth: 1 } } },
           { subagent: "review" },
@@ -1494,9 +1492,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const path = yield* Path.Path;
         const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
         yield* TestClock.setTime(nowMs);
-        const claudeHomePath = yield* makeTempDir("t3code-large-image-claude-");
-        const codexHomePath = yield* makeTempDir("t3code-large-image-codex-");
-        const workspace = yield* makeTempDir("t3code-large-image-workspace-");
+        const claudeHomePath = yield* makeTempDir("rrw-large-image-claude-");
+        const codexHomePath = yield* makeTempDir("rrw-large-image-codex-");
+        const workspace = yield* makeTempDir("rrw-large-image-workspace-");
         const sessionId = "large-image-session";
         const contents = [
           { type: "queue-operation", operation: "enqueue", sessionId },
@@ -1551,9 +1549,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const path = yield* Path.Path;
         const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
         yield* TestClock.setTime(nowMs);
-        const claudeHomePath = yield* makeTempDir("t3code-repeat-import-claude-");
-        const codexHomePath = yield* makeTempDir("t3code-repeat-import-codex-");
-        const workspace = yield* makeTempDir("t3code-repeat-import-workspace-");
+        const claudeHomePath = yield* makeTempDir("rrw-repeat-import-claude-");
+        const codexHomePath = yield* makeTempDir("rrw-repeat-import-codex-");
+        const workspace = yield* makeTempDir("rrw-repeat-import-workspace-");
         const sessionIds = Array.from(
           { length: 102 },
           (_, index) => `00000000-0000-4000-8000-${String(index).padStart(12, "0")}`,
@@ -1638,9 +1636,9 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
         const path = yield* Path.Path;
         const nowMs = Date.parse("2026-08-24T12:00:00.000Z");
         yield* TestClock.setTime(nowMs);
-        const claudeHomePath = yield* makeTempDir("t3code-long-claude-");
-        const codexHomePath = yield* makeTempDir("t3code-long-codex-");
-        const workspace = yield* makeTempDir("t3code-long-workspace-");
+        const claudeHomePath = yield* makeTempDir("rrw-long-claude-");
+        const codexHomePath = yield* makeTempDir("rrw-long-codex-");
+        const workspace = yield* makeTempDir("rrw-long-workspace-");
         const record = (fields: Record<string, unknown>) =>
           encodeTranscriptRecord({ sessionId: "first-session", ...fields });
         const toolResult = record({
@@ -1720,9 +1718,9 @@ describe.skipIf(HostProcess.Platform.defaultValue() === "win32")(
         Effect.gen(function* () {
           const path = yield* Path.Path;
           const fileSystem = yield* FileSystem.FileSystem;
-          const claudeHomePath = yield* makeTempDir("t3code-claude-home-");
-          const codexHomePath = yield* makeTempDir("t3code-codex-home-");
-          const repo = yield* makeTempDir("t3code-workspace-fifo-config-");
+          const claudeHomePath = yield* makeTempDir("rrw-claude-home-");
+          const codexHomePath = yield* makeTempDir("rrw-codex-home-");
+          const repo = yield* makeTempDir("rrw-workspace-fifo-config-");
           yield* fileSystem.makeDirectory(path.join(repo, ".git"));
           yield* makeOpenGate(path.join(repo, ".git", "config"));
           const transcriptPath = path.join(claudeHomePath, "projects", "-fifo", "a.jsonl");

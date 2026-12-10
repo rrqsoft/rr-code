@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import { upgradeLegacyContextMessage } from "@t3tools/shared/composerContextLegacy";
-import { isUserAuthoredReviewComment } from "@t3tools/shared/reviewCommentFormat";
+import { upgradeLegacyContextMessage } from "@rrwtools/shared/composerContextLegacy";
+import { isUserAuthoredReviewComment } from "@rrwtools/shared/reviewCommentFormat";
 
 import {
   formatReviewCommentContext,

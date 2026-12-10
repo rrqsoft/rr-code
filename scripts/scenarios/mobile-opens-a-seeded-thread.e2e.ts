@@ -1,14 +1,14 @@
 import { expect } from "e2e";
 
-import { IOS, test } from "./t3-mobile.ts";
+import { IOS, test } from "./rrw-mobile.ts";
 
 test(
   "The iOS app lists a seeded thread and opens its history",
   IOS,
-  async ({ t3, app, screen }) => {
-    const project = await t3.project("demo");
-    await t3.thread({ project, title: "Earlier work", messages: ["first", "second"] });
-    await t3.open();
+  async ({ rrw, app, screen }) => {
+    const project = await rrw.project("demo");
+    await rrw.thread({ project, title: "Earlier work", messages: ["first", "second"] });
+    await rrw.open();
 
     const thread = screen.getByText("Earlier work", { exact: false }).first();
     await expect(thread).toBeVisible({ timeout: 120_000 });

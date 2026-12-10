@@ -1,0 +1,4 @@
+interface:
+  display_name: "rrw App Testing"
+  short_description: "Test web and desktop in rrw's Browser panel"
+  default_prompt: "Use $test-rrw-app to verify the affected web or desktop flow through rrw's Browser panel."

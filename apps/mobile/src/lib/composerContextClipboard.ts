@@ -9,18 +9,18 @@ import {
   PROVIDER_SEND_TURN_MAX_IMAGE_BYTES,
   COMPOSER_CONTEXT_MAX_RECORDS,
   type EnvironmentId,
-} from "@t3tools/contracts";
+} from "@rrwtools/contracts";
 import {
   decodeComposerContextClipboardHtml,
   decodeComposerContextFragment,
   encodeComposerContextFragment,
-} from "@t3tools/shared/composerContextClipboard";
+} from "@rrwtools/shared/composerContextClipboard";
 import {
   threadContextsOutsideEnvironment,
   threadLinkContextReferences,
-} from "@t3tools/shared/composerContextReferences";
-import { executeAtomQuery, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import { resolveAssetUrl } from "@t3tools/client-runtime/state/assets";
+} from "@rrwtools/shared/composerContextReferences";
+import { executeAtomQuery, squashAtomCommandFailure } from "@rrwtools/client-runtime/state/runtime";
+import { resolveAssetUrl } from "@rrwtools/client-runtime/state/assets";
 import * as Option from "effect/Option";
 import { appAtomRegistry } from "../state/atom-registry";
 import { assetEnvironment } from "../state/assets";
@@ -60,7 +60,7 @@ const nativeClipboard = () =>
       fragment: string,
       expectedText?: string,
     ) => Promise<void>;
-  }>("T3ComposerEditor");
+  }>("RrwComposerEditor");
 
 export function writeComposerContextClipboard(
   text: string,

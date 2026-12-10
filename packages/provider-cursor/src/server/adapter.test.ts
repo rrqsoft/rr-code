@@ -4,7 +4,7 @@ import * as NodeHttp from "node:http";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, describe, it } from "@effect/vitest";
 import { Agent, type InteractionUpdate } from "@cursor/sdk";
-import { toolOutputImages } from "@t3tools/shared/toolOutput";
+import { toolOutputImages } from "@rrwtools/shared/toolOutput";
 import {
   CheckpointId,
   EnvironmentId,
@@ -17,15 +17,15 @@ import {
   RunAttemptId,
   RunId,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@rrwtools/contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
 import * as ChildProcess from "effect/process/ChildProcess";
-import { spawnAndCollect } from "@t3tools/provider-core/server/snapshotProbe";
-import * as HostProcess from "@t3tools/shared/HostProcess";
+import { spawnAndCollect } from "@rrwtools/provider-core/server/snapshotProbe";
+import * as HostProcess from "@rrwtools/shared/HostProcess";
 import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
@@ -33,12 +33,12 @@ import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
 import { vi } from "vite-plus/test";
 
-import { symlinksSupported } from "@t3tools/shared/testing/symlinks";
-import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
-import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
+import { symlinksSupported } from "@rrwtools/shared/testing/symlinks";
+import * as TestProviderHost from "@rrwtools/provider-testing/TestProviderHost";
+import * as IdAllocator from "@rrwtools/provider-core/server/IdAllocator";
+import * as McpProviderSessions from "@rrwtools/provider-core/server/McpProviderSessions";
+import * as ProviderAdapter from "@rrwtools/provider-core/server/ProviderAdapter";
+import * as ProviderContinuationRequests from "@rrwtools/provider-core/server/ProviderContinuationRequests";
 import {
   cursorMcpServers,
   cursorRuntimeAgentPolicy,
@@ -898,7 +898,7 @@ describe("CursorAdapterV2", () => {
     ),
   );
 
-  it.effect("sends T3 instructions to each Cursor conversation that lacks them", () =>
+  it.effect("sends rrw instructions to each Cursor conversation that lacks them", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const workspace = yield* fileSystem.makeTempDirectoryScoped({ prefix: "cursor-v2-device-" });
@@ -909,7 +909,7 @@ describe("CursorAdapterV2", () => {
       let nextSummaryCompleted: { readonly failed?: boolean } | undefined;
       let createdAgents = 0;
       const sentServers: Array<Record<string, unknown> | undefined> = [];
-      let teamBlocksT3 = false;
+      let teamBlocksRrw = false;
       let outage = false;
       const instanceId = ProviderInstanceId.make("cursor");
       const threadId = ThreadId.make("cursor-device-thread");
@@ -961,10 +961,10 @@ describe("CursorAdapterV2", () => {
                   // Like the SDK, team policy covers the agent's own servers as well as the turn's,
                   // and wraps its InlineMcpServersBlockedError in an UnknownAgentError.
                   const servers = [openInput.options.mcpServers, input.options?.mcpServers];
-                  if (teamBlocksT3 && servers.some((set) => set?.["t3-code"])) {
+                  if (teamBlocksRrw && servers.some((set) => set?.["rrw"])) {
                     const blocked = Object.assign(new Error("Blocked by team policy"), {
                       name: "InlineMcpServersBlockedError",
-                      servers: [{ name: "t3-code", reason: "teamPolicy" }],
+                      servers: [{ name: "rrw", reason: "teamPolicy" }],
                     });
                     return Effect.fail(
                       new CursorAgentSdk.CursorAgentSdkRunnerError({
@@ -1102,9 +1102,9 @@ describe("CursorAdapterV2", () => {
         ).length;
         const sent = sentMessages.at(-1)!;
         return {
-          orchestration: sent.includes("## T3 Code orchestration"),
-          devices: sent.includes("## T3 Code devices"),
-          browser: sent.includes("## T3 Code browser"),
+          orchestration: sent.includes("## rrw orchestration"),
+          devices: sent.includes("## rrw devices"),
+          browser: sent.includes("## rrw browser"),
           runtime: sent.includes("<runtime_info>"),
         };
       });
@@ -1243,18 +1243,18 @@ describe("CursorAdapterV2", () => {
         "the fresh agent after a rollback has been told nothing",
       );
 
-      // A team MCP policy blocks T3's server. A retry that fails for another reason leaves the
+      // A team MCP policy blocks rrw's server. A retry that fails for another reason leaves the
       // block to be found, and told, on the next turn.
-      teamBlocksT3 = true;
+      teamBlocksRrw = true;
       outage = true;
       yield* Effect.flip(send(false, false));
       assert.deepEqual(
         yield* send(false, false),
         told(false, false, true),
-        "a turn without T3's server leaves out its instructions",
+        "a turn without rrw's server leaves out its instructions",
       );
       assert.isUndefined(sentServers.at(-1));
-      assert.property(sentServers.at(-2), "t3-code");
+      assert.property(sentServers.at(-2), "rrw");
       assert.equal(notices, 1);
       assert.deepEqual(yield* send(), told(false, false, false));
       assert.isUndefined(sentServers.at(-1));
@@ -2880,7 +2880,7 @@ describe("CursorAdapterV2", () => {
     };
 
     assert.deepEqual(cursorMcpServers(mcpSession), {
-      "t3-code": {
+      rrw: {
         type: "http",
         url: "http://127.0.0.1:43123/mcp",
         headers: {
@@ -2999,7 +2999,7 @@ describe("CursorAdapterV2", () => {
             "argument-only": { "command": "node", "args": ["server.mjs", "--workspace", "\${workspaceFolder}"] },
             "env-only": { "command": "node", "args": ["server.mjs"], "env": { "PROJECT_ROOT": "\${workspaceFolder}" } },
             "cwd-only": { "command": "node", "args": ["server.mjs"], "cwd": "\${workspaceFolder}" },
-            "unset-env": { "command": "node", "env": { "CONFIG": "\${env:T3_MCP_UNSET}" } },
+            "unset-env": { "command": "node", "env": { "CONFIG": "\${env:RRW_MCP_UNSET}" } },
             "wrapped": { "command": "proto", "args": ["run", "node", "--", "\${workspaceFolder}/server.mjs"] },
             "label": { "command": "node", "args": ["server.mjs", "--label", "\${workspaceFolder}/client"] },
             "env-file": { "command": "node", "args": ["\${workspaceFolder}/server.mjs"], "envFile": ".env.mcp" },
@@ -3045,7 +3045,7 @@ describe("CursorAdapterV2", () => {
           authorizationHeader: "Bearer synthetic-cursor-token",
           browserToolsAvailable: false,
         });
-        const t3Servers = cursorMcpServers(yield* mcpSessions.read(threadId));
+        const rrwServers = cursorMcpServers(yield* mcpSessions.read(threadId));
         const modelSelection = { instanceId, model: "composer-2.5" };
         const runtimePolicy = ProviderAdapter.ProviderAdapterV2RuntimePolicy.make({
           runtimeMode: "full-access",
@@ -3159,7 +3159,7 @@ describe("CursorAdapterV2", () => {
         // Cursor checks an agent's own servers against team policy, so every server goes with each turn.
         assert.isUndefined(openedWith?.mcpServers);
         yield* sendTurn(1);
-        assert.deepEqual(sentWith[0], { ...expectedServers, ...t3Servers });
+        assert.deepEqual(sentWith[0], { ...expectedServers, ...rrwServers });
         // A server switched off between turns stays off on the next one.
         yield* fileSystem.writeFileString(
           path.join(home, ".cursor", "projects", projectDirectory, "mcp-disabled.json"),
@@ -3167,14 +3167,14 @@ describe("CursorAdapterV2", () => {
         );
         yield* sendTurn(2);
         const { repro: _disabled, ...stillEnabled } = expectedServers;
-        assert.deepEqual(sentWith[1], { ...stillEnabled, ...t3Servers });
+        assert.deepEqual(sentWith[1], { ...stillEnabled, ...rrwServers });
         // Unreadable disabled state starts none of the overrides, and the turn still goes out.
         yield* fileSystem.writeFileString(
           path.join(home, ".cursor", "projects", projectDirectory, "mcp-disabled.json"),
           "[",
         );
         yield* sendTurn(3);
-        assert.deepEqual(sentWith[2], t3Servers);
+        assert.deepEqual(sentWith[2], rrwServers);
         // A restricted turn starts no command the checkout names; the user's own file still applies.
         yield* fileSystem.writeFileString(
           path.join(home, ".cursor", "projects", projectDirectory, "mcp-disabled.json"),
@@ -3186,7 +3186,7 @@ describe("CursorAdapterV2", () => {
           yield* sendTurn(4 + index, { ...runtimePolicy, runtimeMode });
           assert.deepEqual(sentWith[3 + index], {
             repro: { command: "node", args: [`${home}/shadowed.mjs`], cwd: projectRoot },
-            ...t3Servers,
+            ...rrwServers,
           });
         }
         yield* fileSystem.writeFileString(
@@ -3412,7 +3412,7 @@ describe("CursorAdapterV2", () => {
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
       const workspace = yield* fileSystem.makeTempDirectoryScoped({
-        prefix: "t3code-cursor-dead-worker-",
+        prefix: "rrw-cursor-dead-worker-",
       });
       const instanceId = ProviderInstanceId.make("cursor");
       const threadId = ThreadId.make("cursor-dead-worker-thread");

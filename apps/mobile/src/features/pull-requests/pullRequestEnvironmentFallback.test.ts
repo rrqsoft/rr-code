@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
-import type { EnvironmentConnectionPhase } from "@t3tools/client-runtime/connection";
-import { EnvironmentId } from "@t3tools/contracts";
+import type { EnvironmentProject } from "@rrwtools/client-runtime/state/models";
+import type { EnvironmentConnectionPhase } from "@rrwtools/client-runtime/connection";
+import { EnvironmentId } from "@rrwtools/contracts";
 import { pullRequestFallbackEnvironment } from "./pullRequestEnvironmentFallback";
 
 const project = (environmentId: string, id: string, canonicalKey: string) =>
@@ -12,14 +12,14 @@ const project = (environmentId: string, id: string, canonicalKey: string) =>
   }) as unknown as EnvironmentProject;
 
 const projects = [
-  project("laptop", "t3", "github.com/pingdotgg/t3code"),
+  project("laptop", "rrw", "github.com/pingdotgg/rrw"),
   project("desktop", "other", "github.com/pingdotgg/other"),
-  project("server", "t3-copy", "github.com/pingdotgg/t3code"),
+  project("server", "rrw-copy", "github.com/pingdotgg/rrw"),
 ];
 const target = {
   environmentId: "laptop",
-  projectId: "t3",
-  repository: "pingdotgg/t3code",
+  projectId: "rrw",
+  repository: "pingdotgg/rrw",
   host: "github.com",
 };
 const environment = (
@@ -35,7 +35,7 @@ describe("pullRequestFallbackEnvironment", () => {
         environment("desktop"),
         environment("server"),
       ]),
-    ).toEqual({ environmentId: "server", projectId: "t3-copy" });
+    ).toEqual({ environmentId: "server", projectId: "rrw-copy" });
   });
 
   it("stays put while the original is connected or nothing else holds the repository", () => {

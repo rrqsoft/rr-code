@@ -1,5 +1,5 @@
-import type { ScopedThreadRef } from "@t3tools/contracts";
-import { classifyMarkdownImageSource } from "@t3tools/client-runtime/markdown-images";
+import type { ScopedThreadRef } from "@rrwtools/contracts";
+import { classifyMarkdownImageSource } from "@rrwtools/client-runtime/markdown-images";
 import { LegendList, type LegendListRef } from "@legendapp/list/react";
 import type { Nodes } from "hast";
 import { useRef, type MouseEvent as ReactMouseEvent } from "react";
@@ -18,15 +18,15 @@ import { FileMarkdownPreview, fileMarkdownBaseDir } from "./FileMarkdownPreview"
 import { RenderedMarkdownFind } from "./RenderedMarkdownFind";
 import { selectRenderedContentOnSelectAll } from "./fileSurfaceChrome";
 import { createPositionMemory, previewPositionKey } from "./previewPosition";
-import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@t3tools/shared/fileLinks";
-import { maskMarkdownFrontmatter } from "@t3tools/shared/markdownFrontmatter";
-import { chatMarkdownImageSource } from "@t3tools/shared/markdownHast";
+import { buildFileLinkParentSuffixByPath, fileLinkLabel } from "@rrwtools/shared/fileLinks";
+import { maskMarkdownFrontmatter } from "@rrwtools/shared/markdownFrontmatter";
+import { chatMarkdownImageSource } from "@rrwtools/shared/markdownHast";
 import {
   isMarkdownFileLinkLabel,
   shouldRenderMarkdownImageAsFileLink,
-} from "@t3tools/shared/markdownLinks";
-import { mediaKindFromPath } from "@t3tools/shared/mediaPreview";
-import { THREAD_FIND_BLOCK_TAGS } from "@t3tools/shared/threadFindBlockTags";
+} from "@rrwtools/shared/markdownLinks";
+import { mediaKindFromPath } from "@rrwtools/shared/mediaPreview";
+import { THREAD_FIND_BLOCK_TAGS } from "@rrwtools/shared/threadFindBlockTags";
 import {
   buildMarkdownFootnotesSection,
   findFootnoteRefChunkIndex,
@@ -36,7 +36,7 @@ import {
   type MarkdownFootnotes,
   type MarkdownFootnotesSection,
   prepareMarkdownChunk,
-} from "@t3tools/shared/markdownChunks";
+} from "@rrwtools/shared/markdownChunks";
 
 const ESTIMATED_LINE_PX = 24;
 const FOOTNOTE_TARGET_ID = /^fn-\d+$/;

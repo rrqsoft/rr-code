@@ -13,10 +13,10 @@ import {
   type OrchestrationV2AppThread,
   type OrchestrationV2DomainEvent,
   type OrchestrationV2ProviderThread,
-} from "@t3tools/contracts";
-import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
-import * as AcpRegistryRuntimeCoordinator from "@t3tools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
-import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
+} from "@rrwtools/contracts";
+import * as IdAllocator from "@rrwtools/provider-core/server/IdAllocator";
+import * as AcpRegistryRuntimeCoordinator from "@rrwtools/provider-acp-registry/server/AcpRegistryRuntimeCoordinator";
+import * as ProviderAdapter from "@rrwtools/provider-core/server/ProviderAdapter";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
 import * as Deferred from "effect/Deferred";
@@ -561,7 +561,7 @@ it.effect("re-import leaves an import thread that has runs at its stored message
   Effect.gen(function* () {
     const projections = yield* ProjectionStore.ProjectionStoreV2;
     const sink = yield* EventSink.EventSinkV2;
-    const first = candidate(CODEX_MODEL_SELECTION, "continued-in-t3");
+    const first = candidate(CODEX_MODEL_SELECTION, "continued-in-rrw");
     const threadId = importId(first);
     yield* (yield* makeImporter([first])).run;
     const { thread } = yield* projections.getThreadRecords(threadId, []);
@@ -596,7 +596,7 @@ it.effect("re-import leaves an import thread that has runs at its stored message
     continued.source.size = 200;
     continued.source.mtimeMs = 3;
     continued.thread.messages.push(
-      { role: "user", text: "Continue outside T3", createdAt: timestamp },
+      { role: "user", text: "Continue outside rrw", createdAt: timestamp },
       { role: "assistant", text: "Native continuation", createdAt: timestamp },
     );
 

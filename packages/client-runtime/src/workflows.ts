@@ -14,13 +14,13 @@ import {
   type WorkflowRunSubject,
   type WorkflowStep,
   type WorkflowSummary,
-} from "@t3tools/contracts";
+} from "@rrwtools/contracts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { markdownLinkDestinationScanner } from "@t3tools/shared/markdownLinks";
-import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
-import { graphemeCutIndex } from "@t3tools/shared/String";
-import { parseUrl } from "@t3tools/shared/url";
+import { markdownLinkDestinationScanner } from "@rrwtools/shared/markdownLinks";
+import { formatDuration } from "@rrwtools/shared/orchestrationTimingCopy";
+import { graphemeCutIndex } from "@rrwtools/shared/String";
+import { parseUrl } from "@rrwtools/shared/url";
 
 export interface WorkflowQuestionChoice {
   readonly value: string;

@@ -1,19 +1,19 @@
 import { useAtomValue } from "@effect/atom-react";
-import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import { scopeThreadRef } from "@rrwtools/client-runtime/environment";
 import {
   isActiveSubagentStatus,
   type RuntimeSubagent,
   type SubagentWorkflowGroup,
-} from "@t3tools/client-runtime/state/subagentRuntime";
-import type { ThreadSubagentOverviewRow } from "@t3tools/client-runtime/state/thread-subagents";
+} from "@rrwtools/client-runtime/state/subagentRuntime";
+import type { ThreadSubagentOverviewRow } from "@rrwtools/client-runtime/state/thread-subagents";
 import {
   ThreadId,
   type EnvironmentId,
   type OrchestrationV2Subagent,
   type ServerProvider,
-} from "@t3tools/contracts";
-import { deriveSubagentElapsedMs } from "@t3tools/shared/orchestrationTiming";
-import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
+} from "@rrwtools/contracts";
+import { deriveSubagentElapsedMs } from "@rrwtools/shared/orchestrationTiming";
+import { formatDuration } from "@rrwtools/shared/orchestrationTimingCopy";
 import { msg } from "gt-i18n";
 import { Fragment, useState, type ReactNode } from "react";
 import { ScrollView, ScrollViewContent, Text, View } from "nitro-ui-renderer";

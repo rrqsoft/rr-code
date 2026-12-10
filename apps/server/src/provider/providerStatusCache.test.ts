@@ -3,8 +3,8 @@ import {
   defaultInstanceIdForDriver,
   ProviderDriverKind,
   type ServerProvider,
-} from "@t3tools/contracts";
-import { createModelCapabilities } from "@t3tools/shared/model";
+} from "@rrwtools/contracts";
+import { createModelCapabilities } from "@rrwtools/shared/model";
 import { assert, it } from "@effect/vitest";
 
 import { hydrateCachedProvider } from "./providerStatusCache.ts";

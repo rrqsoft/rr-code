@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "rrwterminal"],
+  "apple": {
+    "moduleName": "RrwTerminal"
+  },
+  "android": {
+    "namespace": ["app", "rrwterminal"],
+    "cxxLibName": "RrwTerminal"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm", "**/Vendor"]
+}

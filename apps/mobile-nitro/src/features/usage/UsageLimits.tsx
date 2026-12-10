@@ -1,8 +1,8 @@
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { minuteTick } from "@t3tools/client-runtime/clock";
-import { providerClients } from "@t3tools/client-runtime/provider-clients";
-import { normalizeProviderAccentColor } from "@t3tools/client-runtime/state/provider-instance-display";
-import type { EnvironmentId } from "@t3tools/contracts";
+import { minuteTick } from "@rrwtools/client-runtime/clock";
+import { providerClients } from "@rrwtools/client-runtime/provider-clients";
+import { normalizeProviderAccentColor } from "@rrwtools/client-runtime/state/provider-instance-display";
+import type { EnvironmentId } from "@rrwtools/contracts";
 import {
   collectHttpQuotaSources,
   collectLimitAccounts,
@@ -13,12 +13,12 @@ import {
   usageLimitDisplayPercent,
   type LimitAccount,
   type LimitPoolWindow,
-} from "@t3tools/shared/usageLimits";
+} from "@rrwtools/shared/usageLimits";
 import {
   collectExternalUsageLinks,
   collectLimitNotices,
   cursorUsageWindowDetails,
-} from "@t3tools/shared/usageLimitsCopy";
+} from "@rrwtools/shared/usageLimitsCopy";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import { useRef, useState, useSyncExternalStore } from "react";

@@ -1,18 +1,18 @@
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
-import { offersLinkedEnvironments } from "@t3tools/client-runtime/link-request";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/shell";
+import { offersLinkedEnvironments } from "@rrwtools/client-runtime/link-request";
+import { runAtomCommand } from "@rrwtools/client-runtime/state/runtime";
+import type { EnvironmentThreadShell } from "@rrwtools/client-runtime/state/shell";
 import {
   formatSubagentDisplayTitle,
   subagentCardPreview,
   summarizeSubagentStatuses,
-} from "@t3tools/client-runtime/state/subagent-display";
+} from "@rrwtools/client-runtime/state/subagent-display";
 import {
   deriveWorkflowGroups,
   isActiveSubagentStatus,
   projectedSubagentsToRuntime,
   promptTitle,
-} from "@t3tools/client-runtime/state/subagentRuntime";
+} from "@rrwtools/client-runtime/state/subagentRuntime";
 import {
   deriveThreadSubagentsOverview,
   hasAnyThreadSubagents,
@@ -22,7 +22,7 @@ import {
   type SubagentThreadTarget,
   subagentThreadTarget,
   type ThreadSubagentOverviewRow,
-} from "@t3tools/client-runtime/state/thread-subagents";
+} from "@rrwtools/client-runtime/state/thread-subagents";
 import {
   AuthOrchestrationOperateScope,
   type EnvironmentId,
@@ -31,9 +31,9 @@ import {
   type OrchestrationV2ThreadShell,
   type ScopedThreadRef,
   type ThreadId,
-} from "@t3tools/contracts";
-import { deriveSubagentElapsedMs } from "@t3tools/shared/orchestrationTiming";
-import { formatDuration } from "@t3tools/shared/orchestrationTimingCopy";
+} from "@rrwtools/contracts";
+import { deriveSubagentElapsedMs } from "@rrwtools/shared/orchestrationTiming";
+import { formatDuration } from "@rrwtools/shared/orchestrationTimingCopy";
 import * as DateTime from "effect/DateTime";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";

@@ -1,0 +1,20 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["RrwNativeControlsModule", "RrwKeyboardCommandsModule"],
+    "appDelegateSubscribers": [
+      "RrwWorkspaceOrientationSubscriber",
+      "RrwMenuDismissTouchGateSubscriber",
+      "RrwBackgroundGraceSubscriber"
+    ]
+  },
+  "android": {
+    "modules": [
+      "expo.modules.rrwnativecontrols.RrwNativeControlsModule",
+      "expo.modules.rrwnativecontrols.RrwWorkspaceNavigationModule",
+      "expo.modules.rrwnativecontrols.RrwKeyboardCommandsModule",
+      "expo.modules.rrwnativecontrols.RrwFoldPostureModule",
+      "expo.modules.rrwnativecontrols.RrwSecretInputModule"
+    ]
+  }
+}

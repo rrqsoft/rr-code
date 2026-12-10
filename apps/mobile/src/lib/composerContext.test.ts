@@ -5,15 +5,15 @@ import {
   ThreadId,
   type OrchestrationMessageContext,
   type ServerProviderSkill,
-} from "@t3tools/contracts";
-import { collectComposerInlineTokens } from "@t3tools/shared/composerInlineTokens";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
-import { serializeAssistantCitation } from "@t3tools/shared/assistantCitations";
+} from "@rrwtools/contracts";
+import { collectComposerInlineTokens } from "@rrwtools/shared/composerInlineTokens";
+import { markdownMathRanges } from "@rrwtools/shared/markdownMath";
+import { serializeAssistantCitation } from "@rrwtools/shared/assistantCitations";
 import {
   ATTACHMENT_ONLY_BOOTSTRAP_PROMPT,
   formatComposerContextReference,
   projectComposerContextForProvider,
-} from "@t3tools/shared/composerContextReferences";
+} from "@rrwtools/shared/composerContextReferences";
 import { describe, expect, it } from "vite-plus/test";
 import {
   composerContextEditorTokens,
@@ -24,7 +24,7 @@ import {
   uploadedComposerContext,
   serializeComposerMessageForServer,
 } from "./composerContext";
-import { pullRequestComposerContext } from "@t3tools/client-runtime/pull-request-agent-tasks";
+import { pullRequestComposerContext } from "@rrwtools/client-runtime/pull-request-agent-tasks";
 
 const terminal = {
   version: 1 as const,

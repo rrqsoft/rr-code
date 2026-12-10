@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "rrwplatform"],
+  "apple": {
+    "moduleName": "RrwPlatform"
+  },
+  "android": {
+    "namespace": ["app", "rrwplatform"],
+    "cxxLibName": "RrwPlatform"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

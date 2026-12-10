@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["RrwPreviewTunnelModule"] },
+  "android": { "modules": ["expo.modules.rrwpreviewtunnel.RrwPreviewTunnelModule"] }
+}

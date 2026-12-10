@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "rrwvoice"],
+  "apple": {
+    "moduleName": "RrwVoice"
+  },
+  "android": {
+    "namespace": ["app", "rrwvoice"],
+    "cxxLibName": "RrwVoice"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

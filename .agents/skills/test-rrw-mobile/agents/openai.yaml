@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test rrw Mobile"
+  short_description: "Test iOS and Android in rrw's Device panel"
+  default_prompt: "Use $test-rrw-mobile to verify the affected native mobile flow through rrw's Device panel and AgentDevice."

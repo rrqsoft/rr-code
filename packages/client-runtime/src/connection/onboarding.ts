@@ -4,8 +4,8 @@ import type {
   DesktopSshEnvironmentTarget,
   EnvironmentId,
   ExecutionEnvironmentDescriptor,
-} from "@t3tools/contracts";
-import { resolveRemotePairingTarget } from "@t3tools/shared/remote";
+} from "@rrwtools/contracts";
+import { resolveRemotePairingTarget } from "@rrwtools/shared/remote";
 import * as Clock from "effect/Clock";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -76,7 +76,7 @@ export interface SshConnectionInput {
 
 export interface DirectPairingInput {
   readonly environmentId: EnvironmentId;
-  /** A route T3 Connect found (`isRelayLearnedRoute`). */
+  /** A route rrw Connect found (`isRelayLearnedRoute`). */
   readonly routeId: string;
 }
 
@@ -101,9 +101,9 @@ export class ConnectionOnboarding extends Context.Service<
       ConnectionAttemptError | Persistence.ConnectionPersistenceError
     >;
     /**
-     * Pairs this device with an address T3 Connect found, using a code the host mints over the
+     * Pairs this device with an address rrw Connect found, using a code the host mints over the
      * live Connect session and binds to this device's key. The host lists the new session like
-     * any paired device; a T3 Connect sign-out removes it from this device.
+     * any paired device; a rrw Connect sign-out removes it from this device.
      */
     readonly pairDirectly: (
       input: DirectPairingInput,
@@ -117,7 +117,7 @@ export class ConnectionOnboarding extends Context.Service<
       readonly environmentId: EnvironmentId;
     }) => Effect.Effect<boolean>;
   }
->()("@t3tools/client-runtime/connection/onboarding/ConnectionOnboarding") {}
+>()("@rrwtools/client-runtime/connection/onboarding/ConnectionOnboarding") {}
 
 const resolvePairingTarget = Effect.fn("clientRuntime.connection.onboarding.resolvePairingTarget")(
   function* (input: PairingConnectionInput) {
@@ -282,7 +282,7 @@ const pairDirectlyConnection = Effect.fn("clientRuntime.connection.onboarding.pa
       learned?._tag !== "BearerConnectionProfile"
     ) {
       return yield* directPairingError(
-        msg("Only an address T3 Connect found can be paired directly."),
+        msg("Only an address rrw Connect found can be paired directly."),
       );
     }
     const mintCode = Effect.gen(function* () {
@@ -299,13 +299,11 @@ const pairDirectlyConnection = Effect.fn("clientRuntime.connection.onboarding.pa
       );
       if (!signsInThroughConnect(active)) {
         return yield* directPairingError(
-          msg("Connect to this environment through T3 Connect before pairing directly."),
+          msg("Connect to this environment through rrw Connect before pairing directly."),
         );
       }
       if (!supportsDirectPairing(prepared.descriptor)) {
-        return yield* directPairingError(
-          msg("Update T3 Code on this environment to pair directly."),
-        );
+        return yield* directPairingError(msg("Update rrw on this environment to pair directly."));
       }
       return yield* executeConnectedEnvironmentHttpRequest({
         group: "auth",
@@ -360,12 +358,12 @@ const pairDirectlyConnection = Effect.fn("clientRuntime.connection.onboarding.pa
       profile: new BearerConnectionProfile({
         ...paired.profile,
         ...(learned.network === undefined ? {} : { network: learned.network }),
-        pairedOver: "t3-connect",
+        pairedOver: "rrw-connect",
       }),
     });
     const directPairing = { generation, routeId: input.routeId };
     if (!(yield* registry.register(registration, { directPairing }))) {
-      return yield* directPairingError(msg("You signed out of T3 Connect while pairing."));
+      return yield* directPairingError(msg("You signed out of rrw Connect while pairing."));
     }
   },
 );

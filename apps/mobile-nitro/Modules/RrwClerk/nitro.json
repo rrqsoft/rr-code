@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "rrwclerk"],
+  "apple": {
+    "moduleName": "RrwClerk"
+  },
+  "android": {
+    "namespace": ["app", "rrwclerk"],
+    "cxxLibName": "RrwClerk"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

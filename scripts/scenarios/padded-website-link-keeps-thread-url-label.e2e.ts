@@ -1,20 +1,20 @@
 /// <reference lib="dom" />
 import { expect } from "e2e";
 
-import { test, WEB } from "./t3.ts";
+import { test, WEB } from "./rrw.ts";
 
 test(
   "Pasting a padded website link keeps its thread URL label",
   WEB,
-  async ({ t3, app, browser, screen }) => {
-    const project = await t3.project("demo");
-    const linked = await t3.thread({
+  async ({ rrw, app, browser, screen }) => {
+    const project = await rrw.project("demo");
+    const linked = await rrw.thread({
       project,
       title: "Release checklist",
       messages: ["Draft the checklist"],
     });
-    const target = await t3.thread({ project, title: "Release notes", messages: ["Start"] });
-    await t3.open(target);
+    const target = await rrw.thread({ project, title: "Release notes", messages: ["Start"] });
+    await rrw.open(target);
     const composer = screen.getByRole("textbox");
     await composer.tap();
 

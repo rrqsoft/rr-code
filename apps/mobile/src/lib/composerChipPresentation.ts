@@ -1,6 +1,6 @@
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
-import { imageMimeType } from "@t3tools/shared/image";
-import { videoMimeType } from "@t3tools/shared/video";
+import { formatAttachmentSize } from "@rrwtools/client-runtime/state/attachments";
+import { imageMimeType } from "@rrwtools/shared/image";
+import { videoMimeType } from "@rrwtools/shared/video";
 import { msg } from "gt-react-native";
 
 import { m, type MessageResolver } from "../i18n/messages";

@@ -1,12 +1,12 @@
-import { classifyMarkdownImageSource } from "@t3tools/client-runtime/markdown-images";
-import { resolveMediaSource } from "@t3tools/client-runtime/media-source";
-import type { AssetResource, EnvironmentId, ThreadId } from "@t3tools/contracts";
+import { classifyMarkdownImageSource } from "@rrwtools/client-runtime/markdown-images";
+import { resolveMediaSource } from "@rrwtools/client-runtime/media-source";
+import type { AssetResource, EnvironmentId, ThreadId } from "@rrwtools/contracts";
 import {
   normalizeMarkdownLinkDestination,
   parseMarkdownFileLink,
-} from "@t3tools/shared/markdownLinks";
-import { mediaMimeTypeFromExtension } from "@t3tools/shared/mediaPreview";
-import { fileBasename } from "@t3tools/shared/path";
+} from "@rrwtools/shared/markdownLinks";
+import { mediaMimeTypeFromExtension } from "@rrwtools/shared/mediaPreview";
+import { fileBasename } from "@rrwtools/shared/path";
 
 import type { ImageGalleryItem } from "../files/FilePreviews.tsx";
 import { forgeMediaSource } from "../forge/forgeMediaSource.ts";

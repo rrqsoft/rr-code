@@ -1,14 +1,14 @@
 import { useAtomValue } from "@effect/atom-react";
-import { deadlineStore, minuteTick } from "@t3tools/client-runtime/clock";
-import { enabledEnvironmentIds } from "@t3tools/client-runtime/state/connections";
-import { createOrchestrationEnvironmentAtoms } from "@t3tools/client-runtime/state/orchestration";
-import { createEnvironmentSummaryAtoms } from "@t3tools/client-runtime/state/presentation";
+import { deadlineStore, minuteTick } from "@rrwtools/client-runtime/clock";
+import { enabledEnvironmentIds } from "@rrwtools/client-runtime/state/connections";
+import { createOrchestrationEnvironmentAtoms } from "@rrwtools/client-runtime/state/orchestration";
+import { createEnvironmentSummaryAtoms } from "@rrwtools/client-runtime/state/presentation";
 import {
   createEnvironmentServerConfigsAtom,
   createEnvironmentShellSummaryAtom,
-} from "@t3tools/client-runtime/state/shell";
-import { nextSnoozeWakeAfter } from "@t3tools/client-runtime/state/thread-list";
-import { createThreadListEnvironmentsAtom } from "@t3tools/client-runtime/state/thread-list-environments";
+} from "@rrwtools/client-runtime/state/shell";
+import { nextSnoozeWakeAfter } from "@rrwtools/client-runtime/state/thread-list";
+import { createThreadListEnvironmentsAtom } from "@rrwtools/client-runtime/state/thread-list-environments";
 import {
   createThreadSearchResultsAtomFamily,
   makeThreadSearchKey,
@@ -18,18 +18,18 @@ import {
   type SettledThreadSearch,
   type ThreadSearchResultsState,
   type ThreadSearchScope,
-} from "@t3tools/client-runtime/state/thread-search";
+} from "@rrwtools/client-runtime/state/thread-search";
 import {
   createWorkspaceConnectionAtoms,
   isEnvironmentShellPending,
   projectWorkspaceState,
-} from "@t3tools/client-runtime/state/workspace";
+} from "@rrwtools/client-runtime/state/workspace";
 import {
   AuthOrchestrationOperateScope,
   type EnvironmentId,
   THREAD_SEARCH_QUERY_MAX_LENGTH,
-} from "@t3tools/contracts";
-import { messageSearchTokens } from "@t3tools/shared/paletteSearch";
+} from "@rrwtools/contracts";
+import { messageSearchTokens } from "@rrwtools/shared/paletteSearch";
 import { AsyncResult, Atom } from "effect/reactivity";
 import { useEffect, useState, useSyncExternalStore } from "react";
 

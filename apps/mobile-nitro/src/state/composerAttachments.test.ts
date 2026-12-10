@@ -1,4 +1,4 @@
-import { AuthOrchestrationOperateScope, EnvironmentId } from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope, EnvironmentId } from "@rrwtools/contracts";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import { Atom, AtomRegistry } from "effect/reactivity";
@@ -11,10 +11,10 @@ const { registry, phaseAtom, configAtom, runAttachmentUploadCycle } = vi.hoisted
   runAttachmentUploadCycle: vi.fn(),
 }));
 
-vi.mock("app-t3uikit", () => ({ T3UIKit: vi.fn() }));
+vi.mock("app-rrwuikit", () => ({ RrwUIKit: vi.fn() }));
 vi.mock("../platform/native.ts", () => ({
   randomUUID: () => "id",
-  t3Platform: () => ({ writeCacheFile: async () => {} }),
+  rrwPlatform: () => ({ writeCacheFile: async () => {} }),
 }));
 vi.mock("../ui/uikit.ts", () => ({ showAlert: async () => {} }));
 vi.mock("../i18n/messages.ts", () => ({ m: String }));
@@ -37,8 +37,8 @@ vi.mock("./server.ts", () => ({
   serverEnvironment: { configValueAtom: () => configAtom.current },
   sessionHasScope: () => true,
 }));
-vi.mock("@t3tools/client-runtime/state/attachments", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@t3tools/client-runtime/state/attachments")>()),
+vi.mock("@rrwtools/client-runtime/state/attachments", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@rrwtools/client-runtime/state/attachments")>()),
   createAttachmentEnvironmentAtoms: () => ({}),
   runAttachmentUploadCycle,
 }));

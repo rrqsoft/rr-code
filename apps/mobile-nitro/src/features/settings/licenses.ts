@@ -98,11 +98,11 @@ export const NITRO_LICENSES: ReadonlyArray<LicenseEntry> = [
   },
   {
     key: "react-native-enriched-markdown@1.2.0-t3.20",
-    name: "react-native-enriched-markdown (T3 fork, native renderer only)",
+    name: "react-native-enriched-markdown (rrw fork, native renderer only)",
     version: "1.2.0-t3.20",
     license: "MIT",
     source: "https://github.com/juliusmarminge/enriched-markdown",
-    noticeText: mitNotice("Copyright (c) Software Mansion and T3 Code contributors"),
+    noticeText: mitNotice("Copyright (c) Software Mansion and rrw contributors"),
   },
   {
     key: "tree-sitter",
@@ -113,9 +113,9 @@ export const NITRO_LICENSES: ReadonlyArray<LicenseEntry> = [
     noticeText: mitNotice("Copyright (c) Max Brunsfeld and tree-sitter contributors"),
   },
   {
-    key: "apple-speech-t3voice",
+    key: "apple-speech-rrwvoice",
     name: "Apple Speech engine (adapted from @react-native-ai/apple)",
-    version: msg`vendored in ${{ module: "T3Voice" }}`,
+    version: msg`vendored in ${{ module: "RrwVoice" }}`,
     license: "MIT",
     source: "https://github.com/callstackincubator/ai",
     noticeText: mitNotice("Copyright (c) Callstack"),

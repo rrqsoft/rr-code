@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "rrwuikit"],
+  "apple": {
+    "moduleName": "RrwUIKit"
+  },
+  "android": {
+    "namespace": ["app", "rrwuikit"],
+    "cxxLibName": "RrwUIKit"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

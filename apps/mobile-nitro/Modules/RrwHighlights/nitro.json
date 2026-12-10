@@ -1,0 +1,12 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "rrwhighlights"],
+  "apple": {
+    "moduleName": "RrwHighlights"
+  },
+  "android": {
+    "namespace": ["app", "rrwhighlights"],
+    "cxxLibName": "RrwHighlights"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm", "**/lexer"]
+}

@@ -1,7 +1,7 @@
 import { RegistryContext, useAtomValue } from "@effect/atom-react";
-import { rankModelPickerSearch } from "@t3tools/client-runtime/model-search";
-import { runAtomCommand } from "@t3tools/client-runtime/state/runtime";
-import { resolveUnstartedThreadModelSelection } from "@t3tools/client-runtime/state/unstarted-thread-model";
+import { rankModelPickerSearch } from "@rrwtools/client-runtime/model-search";
+import { runAtomCommand } from "@rrwtools/client-runtime/state/runtime";
+import { resolveUnstartedThreadModelSelection } from "@rrwtools/client-runtime/state/unstarted-thread-model";
 import {
   DEFAULT_SERVER_SETTINGS,
   managedRuntimeModeDenial,
@@ -11,15 +11,15 @@ import {
   type ProviderOptionDescriptor,
   type RuntimeMode,
   type ThreadId,
-} from "@t3tools/contracts";
-import { getProviderOptionCurrentValue } from "@t3tools/shared/model";
-import { themeColorWithAlpha } from "@t3tools/shared/mobileTheme";
+} from "@rrwtools/contracts";
+import { getProviderOptionCurrentValue } from "@rrwtools/shared/model";
+import { themeColorWithAlpha } from "@rrwtools/shared/mobileTheme";
 import {
   modelFavoriteChanges,
   resolveModelFavoriteSlug,
   resolveModelPreferences,
-} from "@t3tools/shared/serverSettings";
-import { T3UIKit } from "app-t3uikit";
+} from "@rrwtools/shared/serverSettings";
+import { RrwUIKit } from "app-rrwuikit";
 import { Atom } from "effect/reactivity";
 import { msg } from "gt-i18n";
 import {
@@ -1093,8 +1093,8 @@ function ModelPickerContent() {
   );
 }
 
-let native: T3UIKit | undefined;
-const uikit = () => (native ??= new T3UIKit());
+let native: RrwUIKit | undefined;
+const uikit = () => (native ??= new RrwUIKit());
 let sheet: ViewController | undefined;
 
 const confirmModelSheet = () => sheetActions?.current.confirm();

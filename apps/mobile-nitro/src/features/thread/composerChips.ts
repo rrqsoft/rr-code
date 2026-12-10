@@ -1,26 +1,26 @@
-import { collectComposerModelMentions } from "@t3tools/client-runtime/composer-model-mentions";
-import { formatAttachmentSize } from "@t3tools/client-runtime/state/attachments";
-import type { ComposerContextRecord } from "@t3tools/contracts";
+import { collectComposerModelMentions } from "@rrwtools/client-runtime/composer-model-mentions";
+import { formatAttachmentSize } from "@rrwtools/client-runtime/state/attachments";
+import type { ComposerContextRecord } from "@rrwtools/contracts";
 import {
   assistantCitationLabel,
   collectAssistantCitations,
-} from "@t3tools/shared/assistantCitations";
-import { collectComposerContextReferences } from "@t3tools/shared/composerContextReferences";
+} from "@rrwtools/shared/assistantCitations";
+import { collectComposerContextReferences } from "@rrwtools/shared/composerContextReferences";
 import {
   collectComposerInlineTokens,
   composerMathRanges,
   type ComposerInlineToken,
-} from "@t3tools/shared/composerInlineTokens";
-import { imageMimeType } from "@t3tools/shared/image";
-import { resolveMarkdownFileIcon } from "@t3tools/shared/markdownFileIcon";
-import { markdownMathRanges } from "@t3tools/shared/markdownMath";
+} from "@rrwtools/shared/composerInlineTokens";
+import { imageMimeType } from "@rrwtools/shared/image";
+import { resolveMarkdownFileIcon } from "@rrwtools/shared/markdownFileIcon";
+import { markdownMathRanges } from "@rrwtools/shared/markdownMath";
 import {
   flattenThemeColor,
   isDarkThemeColor,
   themeAccentWithContrast,
-} from "@t3tools/shared/mobileTheme";
-import { fileDisplayName } from "@t3tools/shared/path";
-import { videoMimeType } from "@t3tools/shared/video";
+} from "@rrwtools/shared/mobileTheme";
+import { fileDisplayName } from "@rrwtools/shared/path";
+import { videoMimeType } from "@rrwtools/shared/video";
 import { msg } from "gt-i18n";
 
 import { currentFormattingLocale, m as mNow, type MessageResolver } from "../../i18n/messages.ts";

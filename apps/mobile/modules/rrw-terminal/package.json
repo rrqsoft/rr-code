@@ -1,0 +1,17 @@
+{
+  "name": "@rrwtools/mobile-terminal-native",
+  "version": "0.0.0",
+  "private": true,
+  "expo-module": {
+    "ios": {
+      "modules": [
+        "RrwTerminalModule"
+      ]
+    },
+    "android": {
+      "modules": [
+        "expo.modules.rrwterminal.RrwTerminalModule"
+      ]
+    }
+  }
+}
